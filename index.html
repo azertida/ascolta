@@ -237,7 +237,7 @@ const EN = {
   'Ton mot (facultatif)': 'Your note (optional)',
   ['Pourquoi ce morceau' + NB + '?']: 'Why this track?',
   'Ton prénom': 'Your first name',
-  'Partager': 'Share', 'Annuler': 'Cancel', 'Fermer': 'Close',
+  'Partager': 'Share', 'Annuler': 'Cancel', 'Revenir': 'Back', 'Fermer': 'Close',
   'Indique l’artiste et le titre.': 'Enter the artist and the title.',
   'Indique ton prénom.': 'Enter your first name.',
   'Ce lien ne ressemble pas à une adresse web.': 'This link doesn’t look like a web address.',
@@ -723,7 +723,7 @@ function showCompose(prefill, ctx) {
     <div class="err" id="cErr"></div>
     ${day ? `<button class="btn primary" data-act="send">${esc(t('Enregistrer la case'))}</button>
       ${p.artist ? `<button class="btn danger" data-act="cclear">${esc(t('Vider la case'))}</button>` : ''}
-      <button class="btn ghost" data-act="cedit">${esc(t('Annuler'))}</button>`
+      <button class="btn ghost" data-act="cedit">${esc(t(p.artist ? 'Revenir' : 'Annuler'))}</button>`
     : `<button class="btn primary" data-act="send">${esc(t('Partager'))}</button>`}`;
   openSheet(html, day ? { kind: 'compose', cal: day.cal, day: day.day } : { kind: 'compose' });
   $('cNote').addEventListener('input', e => $('cCount').textContent = e.target.value.length + '/' + NOTE_MAX);
